@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:../db/custom.db"
+}
+
+// 股票基础信息（来自东方财富股票列表）
+model Stock {
+  code      String   @id // 6位代码，如 600519
+  name      String
+  market    Int // 0=深 1=沪
+  industry  String? // 东财行业板块
+  updatedAt DateTime @updatedAt
+}
+
+// 一次全市场扫描任务
+model ScanRun {
+  id          String    @id @default(cuid())
+  status      String // running / done / failed / cancelled
+  pool        String // all / main / growth / custom
+  params      String // JSON 扫描参数
+  total       Int       @default(0)
+  processed   Int       @default(0)
+  okCount     Int       @default(0)
+  failCount   Int       @default(0)
+  signalCount Int       @default(0)
+  error       String?
+  startedAt   DateTime?
+  finishedAt  DateTime?
+  createdAt   DateTime  @default(now())
+  signals     Signal[]
+}
+
+// 选股信号
+model Signal {
+  id         String   @id @default(cuid())
+  runId      String
+  code       String
+  name       String
+  mainType   String // BUY1 / BUY2 / BUY3
+  types      String // JSON 数组，命中的全部信号类型
+  score      Float // 综合评分 0-100
+  price      Float // 最新收盘价
+  changePct  Float // 最新涨跌幅
+  signalDate String // 主信号日期
+  detail     String // JSON：中枢/背驰/周线方向等明细
+  createdAt  DateTime @default(now())
+  run        ScanRun  @relation(fields: [runId], references: [id], onDelete: Cascade)
+
+  @@index([runId, score])
+  @@index([code])
+}

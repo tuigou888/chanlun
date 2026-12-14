@@ -1,0 +1,29 @@
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+*.tsbuildinfo
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 环境变量与本地配置
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# 日志、PID 与打包快照
+*.log
+.zscripts/*.pid
+.initial_snapshot.json
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

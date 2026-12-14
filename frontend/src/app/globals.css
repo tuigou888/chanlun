@@ -1,0 +1,254 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans), "Noto Sans CJK SC", "Noto Sans SC", "PingFang SC",
+    "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong",
+    "Noto Serif", Georgia, serif;
+  --font-mono: var(--font-geist-mono), "JetBrains Mono", ui-monospace, "SFMono-Regular",
+    Menlo, monospace;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-text: var(--primary-text);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  /* 界面自有语义色：界面用靛蓝，涨跌严格保留给行情 */
+  --color-hairline: var(--hairline);
+  --color-surface-sunk: var(--surface-sunk);
+  --color-market-up: var(--market-up);
+  --color-market-down: var(--market-down);
+  --color-signal-b1: var(--signal-b1);
+  --color-signal-b2: var(--signal-b2);
+  --color-signal-b3: var(--signal-b3);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* 浅色：盘前研报 —— 冷调纸面、墨色正文 */
+:root {
+  --radius: 0.5rem;
+
+  --background: #f3f5f8;
+  --foreground: #141922;
+  --card: #ffffff;
+  --card-foreground: #141922;
+  --popover: #ffffff;
+  --popover-foreground: #141922;
+
+  --primary: #33488a;
+  --primary-foreground: #f7f9ff;
+  --primary-text: #2f4483;
+
+  --secondary: #e8ecf2;
+  --secondary-foreground: #1c2430;
+  --muted: #e8ecf2;
+  --muted-foreground: #586577;
+  --accent: #e9eef6;
+  --accent-foreground: #1f2b4a;
+  --destructive: #b3262e;
+  --destructive-foreground: #ffffff;
+
+  --border: #d9dfe7;
+  --input: #cdd5e0;
+  --ring: #33488a;
+
+  --surface-sunk: #edf0f5;
+  --hairline: #e0e5ec;
+
+  --market-up: #a91e27;
+  --market-down: #0b6b3d;
+  --signal-b1: #574a9e;
+  --signal-b2: #7f4908;
+  --signal-b3: #a51c25;
+
+  --chart-1: #33488a;
+  --chart-2: #0b6b3d;
+  --chart-3: #7c5fb4;
+  --chart-4: #8a500a;
+  --chart-5: #b4232c;
+
+  --sidebar: #ffffff;
+  --sidebar-foreground: #141922;
+  --sidebar-primary: #33488a;
+  --sidebar-primary-foreground: #f7f9ff;
+  --sidebar-accent: #e9eef6;
+  --sidebar-accent-foreground: #1f2b4a;
+  --sidebar-border: #d9dfe7;
+  --sidebar-ring: #33488a;
+
+  --scrollbar-thumb: #c4ccd8;
+
+  /* K线图专用 */
+  --chart-grid: rgba(20, 25, 34, 0.08);
+  --chart-axis: #5f6978;
+  --chart-bi: #3f5aa6;
+  --chart-seg: #7c5fb4;
+  --chart-pivot-line: rgba(63, 79, 140, 0.5);
+  --chart-pivot-fill: rgba(63, 79, 140, 0.07);
+  --chart-pivot-label: #2f4483;
+  --chart-cross: #98a2b3;
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.97);
+  --chart-tooltip-border: #d9dfe7;
+  --chart-tooltip-text: #141922;
+}
+
+/* 深色：夜盘终端 —— 深墨蓝而非纯黑，正文保持高亮度 */
+.dark {
+  --background: #0d1117;
+  --foreground: #e6eaf1;
+  --card: #141a22;
+  --card-foreground: #e6eaf1;
+  --popover: #161d26;
+  --popover-foreground: #e6eaf1;
+
+  --primary: #40548f;
+  --primary-foreground: #f4f7ff;
+  --primary-text: #a3b4ed;
+
+  --secondary: #1c2430;
+  --secondary-foreground: #e2e7ef;
+  --muted: #1b222c;
+  --muted-foreground: #9da8b8;
+  --accent: #1c2532;
+  --accent-foreground: #dbe4ff;
+  --destructive: #ff7b82;
+  --destructive-foreground: #1a0b0d;
+
+  --border: #27303d;
+  --input: #313c4b;
+  --ring: #8ba0e8;
+
+  --surface-sunk: #10161d;
+  --hairline: #232b36;
+
+  --market-up: #ff7b80;
+  --market-down: #46cf96;
+  --signal-b1: #b3a7ff;
+  --signal-b2: #edb56b;
+  --signal-b3: #ff7b80;
+
+  --chart-1: #8ba0e8;
+  --chart-2: #46cf96;
+  --chart-3: #b79cf0;
+  --chart-4: #edb56b;
+  --chart-5: #ff7b80;
+
+  --sidebar: #141a22;
+  --sidebar-foreground: #e6eaf1;
+  --sidebar-primary: #4a5f9e;
+  --sidebar-primary-foreground: #f3f6ff;
+  --sidebar-accent: #1c2532;
+  --sidebar-accent-foreground: #dbe4ff;
+  --sidebar-border: #27303d;
+  --sidebar-ring: #8ba0e8;
+
+  --scrollbar-thumb: #34404f;
+
+  --chart-grid: rgba(230, 234, 241, 0.09);
+  --chart-axis: #939dac;
+  --chart-bi: #8298ee;
+  --chart-seg: #b79cf0;
+  --chart-pivot-line: rgba(139, 160, 232, 0.55);
+  --chart-pivot-fill: rgba(139, 160, 232, 0.1);
+  --chart-pivot-label: #a3b4ed;
+  --chart-cross: #66717f;
+  --chart-tooltip-bg: rgba(22, 29, 38, 0.97);
+  --chart-tooltip-border: #2c3542;
+  --chart-tooltip-text: #e6eaf1;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  :root {
+    color-scheme: light;
+  }
+
+  .dark {
+    color-scheme: dark;
+  }
+
+  html {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+    scrollbar-width: thin;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" 1;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border: 3px solid transparent;
+    border-radius: 999px;
+    background-clip: content-box;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/* 数据数字统一用等宽数字，避免跳动与错位 */
+@utility nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

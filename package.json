@@ -1,0 +1,17 @@
+{
+  "name": "chanlun-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "缠论选股系统 · 前后端分离（frontend/ Next.js 纯 UI · backend/ Django REST API）",
+  "scripts": {
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && python3 manage.py runserver 0.0.0.0:3001 --noreload",
+    "dev:all": "bash scripts/dev-with-backend.sh",
+    "build": "cd frontend && npm run build",
+    "start": "cd frontend && npm run start",
+    "lint": "cd frontend && npm run lint",
+    "db:push": "cd backend && python3 manage.py migrate",
+    "test:backend": "cd backend && python3 scripts/test_chanlun.py",
+    "verify:backend": "bash backend/scripts/verify_backend.sh"
+  }
+}

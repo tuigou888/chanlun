@@ -1,0 +1,12 @@
+{
+  "name": "chanlun-server",
+  "version": "2.0.0",
+  "private": true,
+  "description": "缠论选股系统 · 独立后端（Python Django + 缠论引擎 + 行情数据 + 扫描引擎），端口 3001",
+  "scripts": {
+    "dev": ".venv/bin/python manage.py runserver 0.0.0.0:3001",
+    "start": ".venv/bin/python manage.py runserver --noreload 0.0.0.0:3001",
+    "migrate": ".venv/bin/python manage.py migrate",
+    "import-legacy": ".venv/bin/python scripts/import_legacy.py"
+  }
+}
